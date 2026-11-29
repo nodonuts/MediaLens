@@ -47,7 +47,7 @@ PLIST="$APP/Contents/Info.plist"
   -c 'Set :CFBundleVersion 2' "$PLIST"
 
 /usr/libexec/PlistBuddy \
-  -c 'Add :CFBundleIconFile string MediaLens.icns' "$PLIST"
+  -c 'Set :CFBundleIconFile string MediaLens.icns' "$PLIST"
 
 plutil -lint "$PLIST"
 
