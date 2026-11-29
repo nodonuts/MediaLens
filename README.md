@@ -21,79 +21,56 @@ Think of it as a cleaner, more reliable alternative to MediaInfo and Invisor. Dr
 
 ## Installation
 
-### Build the DMG (required — pre-built releases coming soon)
-
-Clone the repo first, then build:
+### Clone the repo
 
 ```bash
 git clone https://github.com/nodonuts/MediaLens.git
 cd MediaLens
+```
 
+### Install dependencies
+
+```bash
 brew install media-info dylibbundler
-mkdir -p ~/Library/Services && cp -r "Analyze with MediaLens.workflow" ~/Library/Services/
+```
+
+### Install the Finder Quick Action (optional but recommended)
+
+```bash
+mkdir -p ~/Library/Services
+cp -r "Analyze with MediaLens.workflow" ~/Library/Services/
+```
+
+This lets you right-click any media file in Finder and select **Quick Actions → Analyze with MediaLens**.
+
+### Build the app and DMG
+
+```bash
 ./build-v02.sh && ./make-dmg-v02.sh
 ```
 
-This produces `MediaLens-v0.2-AppleSilicon-YYYYMMDD-HHMMSS.dmg` on your Desktop.
+This compiles the Swift app, bundles MediaInfo with its shared libraries, signs it with a free Apple timestamp, and creates a DMG on your Desktop.
 
-### Install from the DMG
+### Install MediaLens
 
-1. Open the DMG (double-click)
+1. Open the DMG from your Desktop
 2. Double-click **`Install MediaLens.command`**
 3. Enter your password when prompted
 4. Launch MediaLens from `/Applications` or Spotlight
 
-The installer also sets up the Finder Quick Action — right-click any media file in Finder → **Quick Actions** → **Analyze with MediaLens**.
-
-### Manual Install
-
-If you prefer to skip the installer:
+### Manual install (skip the DMG installer)
 
 ```bash
-# Copy the app
-sudo cp -R MediaLens.app /Applications/
-
-# Copy the Finder workflow (optional, enables right-click analysis)
-mkdir -p ~/Library/Services
-cp -R "Analyze with MediaLens.workflow" ~/Library/Services/
-/System/Library/CoreServices/pbs -flush
+sudo cp -R dist/MediaLens.app /Applications/
 ```
 
-## Gatekeeper / First Launch
+### Gatekeeper / First Launch
 
 MediaLens is signed with a free Apple timestamp (no paid developer certificate). On first launch you may see:
 
 > "MediaLens was downloaded from the Internet."
 
 Click **Open** once. The app will stay trusted on your Mac.
-
-## Building From Source
-
-### Prerequisites
-
-```bash
-# Mediainfo CLI (bundled with the app)
-brew install media-info
-
-# dylibbundler (bundles mediainfo's shared libraries)
-brew install dylibbundler
-```
-
-### Build Steps
-
-```bash
-# 1. Install the Automator workflow (needed by the DMG script)
-mkdir -p ~/Library/Services
-cp -r "Analyze with MediaLens.workflow" ~/Library/Services/
-
-# 2. Build the app (compiles Swift + bundles mediainfo + libs + signs)
-./build-v02.sh
-
-# 3. Create the DMG
-./make-dmg-v02.sh
-```
-
-The DMG is written to your Desktop.
 
 ## Architecture
 
