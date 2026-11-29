@@ -23,9 +23,12 @@ Think of it as a cleaner, more reliable alternative to MediaInfo and Invisor. Dr
 
 ### Build the DMG (required — pre-built releases coming soon)
 
-MediaLens doesn't yet ship a downloadable DMG. Build it on your Mac:
+Clone the repo first, then build:
 
 ```bash
+git clone https://github.com/nodonuts/MediaLens.git
+cd MediaLens
+
 brew install media-info dylibbundler
 mkdir -p ~/Library/Services && cp -r "Analyze with MediaLens.workflow" ~/Library/Services/
 ./build-v02.sh && ./make-dmg-v02.sh
