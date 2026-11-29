@@ -21,13 +21,24 @@ Think of it as a cleaner, more reliable alternative to MediaInfo and Invisor. Dr
 
 ## Installation
 
-### From DMG
+### Build the DMG (required — pre-built releases coming soon)
 
-1. Download the `.dmg` file
-2. Open it (double-click)
-3. Double-click **`Install MediaLens.command`**
-4. Enter your password when prompted
-5. Launch MediaLens from `/Applications` or Spotlight
+MediaLens doesn't yet ship a downloadable DMG. Build it on your Mac:
+
+```bash
+brew install media-info dylibbundler
+mkdir -p ~/Library/Services && cp -r "Analyze with MediaLens.workflow" ~/Library/Services/
+./build-v02.sh && ./make-dmg-v02.sh
+```
+
+This produces `MediaLens-v0.2-AppleSilicon-YYYYMMDD-HHMMSS.dmg` on your Desktop.
+
+### Install from the DMG
+
+1. Open the DMG (double-click)
+2. Double-click **`Install MediaLens.command`**
+3. Enter your password when prompted
+4. Launch MediaLens from `/Applications` or Spotlight
 
 The installer also sets up the Finder Quick Action — right-click any media file in Finder → **Quick Actions** → **Analyze with MediaLens**.
 
